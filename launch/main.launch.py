@@ -23,7 +23,7 @@ def generate_launch_description():
     use_sim = LaunchConfiguration('sim')
     use_rviz = LaunchConfiguration('use_rviz')
     use_slam = LaunchConfiguration('use_slam')
-*
+
     # Gazebo
     ld.add_action(
         GroupAction(
