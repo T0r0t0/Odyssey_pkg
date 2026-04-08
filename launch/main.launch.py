@@ -16,11 +16,11 @@ def generate_launch_description():
 
     ld = LaunchDescription()
 
-    ld.add_action(DeclareLaunchArgument('sim',default_value='False'))
+    ld.add_action(DeclareLaunchArgument('use_sim',default_value='False'))
     ld.add_action(DeclareLaunchArgument('use_rviz',default_value='True'))
     ld.add_action(DeclareLaunchArgument('use_slam',default_value='True'))
 
-    use_sim = LaunchConfiguration('sim')
+    use_sim = LaunchConfiguration('use_sim')
     use_rviz = LaunchConfiguration('use_rviz')
     use_slam = LaunchConfiguration('use_slam')
 
@@ -47,13 +47,16 @@ def generate_launch_description():
         GroupAction(
             actions=[
                 IncludeLaunchDescription(
-                    PythonLaunchDescriptionSource(
-                        PathJoinSubstitution([
-                            FindPackageShare("slam_toolbox"),
-                            "launch",
-                            "online_sync_launch.py"
-                        ])
-                    )
+                PythonLaunchDescriptionSource(
+                        os.path.join(get_package_share_directory('slam_toolbox'),
+                            'launch',
+                            'online_async_launch.py'
+                        )
+                    ),
+                    launch_arguments={
+                        'slam_params_file': os.path.join(pkg_path, 'config','mapper_params_online_async.yaml'),
+                        'use_sim_time': 'True',
+                    }.items()
                 )
             ],
             condition=IfCondition(use_slam)
